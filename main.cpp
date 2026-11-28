@@ -9,19 +9,20 @@ int main() {
   cin.tie(0);
   cout.tie(0);
 
-  ll ans = 1, curr = 1;
+  ll n;
+  cin >> n;
+  vector<ll> a(n);
+  for (auto &x : a) {
+    cin >> x;
+  }
 
-  string s;
-  cin >> s;
-  int n = s.size();
-
-  for (int i = 1; i < n; i++) {
-    if (s[i] == s[i - 1]) {
-      curr += 1;
-      ans = max(curr, ans);
-    } else {
-      curr = 1;
+  ll ans = 0;
+  for (ll i = 1; i < n; i++) {
+    if (a[i] >= a[i - 1]) {
+      continue;
     }
+    ans += (a[i - 1] - a[i]);
+    a[i] = a[i - 1];
   }
   cout << ans << "\n";
 
