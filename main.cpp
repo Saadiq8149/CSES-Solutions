@@ -8,22 +8,22 @@ int main() {
   ios_base::sync_with_stdio(0);
   cin.tie(0);
   cout.tie(0);
-  ll n;
-  cin >> n;
 
-  vector<ll> a(n, 1);
-  for (int i = 0; i < n - 1; i++) {
-    int x;
-    cin >> x;
-    a[x - 1] = 0;
-  }
+  ll ans = 1, curr = 1;
 
-  for (int i = 0; i < n; i++) {
-    if (a[i] == 1) {
-      cout << i + 1 << "\n";
-      break;
+  string s;
+  cin >> s;
+  int n = s.size();
+
+  for (int i = 1; i < n; i++) {
+    if (s[i] == s[i - 1]) {
+      curr += 1;
+      ans = max(curr, ans);
+    } else {
+      curr = 1;
     }
   }
+  cout << ans << "\n";
 
   return 0;
 }
