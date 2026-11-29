@@ -6,17 +6,49 @@ using namespace std;
 
 
 int main() {
-    ll t; cin >> t;
-    while (t--) {
-        ll a, b; cin >> a >> b;
-        ll x = 2*a - b;
-        ll y = 2*b - a;
-        if (min(x,y) < 0 || x % 3 != 0 || y % 3 != 0) {
-            cout << "NO\n";
-        } else {
-            cout << "YES\n";
+    string s; cin >> s;
+    map<char, ll> freq;
+    for (auto c: s) {
+        freq[c] += 1;
+    }
+
+    ll odd = 0;
+    char oddChar = '0';
+    for (auto i: freq) {
+        if (i.second % 2 != 0) {
+            odd++;
+            oddChar = i.first;
         }
     }
+
+    if (odd != s.size() % 2) {
+        cout << "NO SOLUTION\n";
+        return 0;
+    }
+
+
+    for (auto i: freq) {
+        if (i.second % 2 == 0) {
+            for (int j = 0; j<i.second / 2; j++) {
+                cout << i.first;
+            }
+        }
+    }
+
+    for (int j = 0; j<freq[oddChar]; j++) {
+        cout << oddChar;
+    }
+
+    for (auto i = freq.rbegin(); i != freq.rend(); i++) {
+        if (i->second % 2 == 0) {
+            for (int j = 0; j<i->second / 2; j++) {
+                cout << i->first;
+            }
+        }
+    }
+
+    cout << "\n";
+
 
     return 0;
 }
