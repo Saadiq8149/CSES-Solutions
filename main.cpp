@@ -6,14 +6,17 @@ using namespace std;
 
 
 int main() {
-    ll n; cin >> n;
-
-    ll res = 0;
-    for (ll i = 5; i<=n; i*=5) {
-        res += n / i;
+    ll t; cin >> t;
+    while (t--) {
+        ll a, b; cin >> a >> b;
+        ll x = 2*a - b;
+        ll y = 2*b - a;
+        if (min(x,y) < 0 || x % 3 != 0 || y % 3 != 0) {
+            cout << "NO\n";
+        } else {
+            cout << "YES\n";
+        }
     }
-
-    cout << res << "\n";
 
     return 0;
 }
