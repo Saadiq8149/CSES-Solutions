@@ -4,16 +4,16 @@
 
 using namespace std;
 
-int main() {
-    ios_base::sync_with_stdio(0); cin.tie(0); cout.tie(0);
 
+int main() {
     ll n; cin >> n;
 
-    ll res = 1;
-    while (n--) {
-        res *= 2;
-        res %= (ll)(1E9 + 7);
+    ll res = 0;
+    for (ll i = 5; i<=n; i*=5) {
+        res += n / i;
     }
+
     cout << res << "\n";
+
     return 0;
 }
